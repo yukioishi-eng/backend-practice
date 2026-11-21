@@ -24,9 +24,9 @@ print(res.text)
 print(res.json())
 #リクエストデータがjsonがたの際に用いる(辞書型)
 
-res.get("https://zipcloud.ibsnet.co.jp/api/search", params = {"zipcode": "1000001"})
+requests.get("https://zipcloud.ibsnet.co.jp/api/search", params={"zipcode": "1000001"})
 #リクエストパラメータが複数ある時、paramsに辞書として書くこともできる
 
 #APIを利用するための認証
-res.get("https:省略", headers = {"Authorization": "xxxxx"})
+requests.get("https:省略", headers={"Authorization": "xxxxx"})
 #基本この形が多い
