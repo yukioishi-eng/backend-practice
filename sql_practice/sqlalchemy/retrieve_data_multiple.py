@@ -17,6 +17,7 @@ def main():
                 print(user.name, post.title)
     #PostからもUserを呼び出せる
     #selectinloadはn + 1問題に対処する方法(selectの呼び出しが少ない)
+    #n + 1問題とは複数のデータを取得する時、データの量だけSQL文を生成してしまうこと
         
 
 if __name__ == "__main__":
