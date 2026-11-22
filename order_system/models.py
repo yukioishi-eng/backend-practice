@@ -67,6 +67,12 @@ class OrderModel(Base):
         nullable = False
     )
 
+    coupon: Mapped[int] = mapped_column(
+        Integer,
+        nullable = False,
+        default = None
+    )
+
     status: Mapped[str] = mapped_column(
         Text
     )
