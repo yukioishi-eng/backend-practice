@@ -176,9 +176,9 @@ ALLOWED_TRANSITIONS = {
 
 class Order:
     def __init__(self, 
-        order_id, 
-        user_id, 
-        product_id, 
+        order_id: OrderId, 
+        user_id: int, 
+        product_id: int, 
         status: OrderStatus = OrderStatus.CREATED, 
         paid_amount: int = 0, 
         coupon: Optional[Coupon] = None
