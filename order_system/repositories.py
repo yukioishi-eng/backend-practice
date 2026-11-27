@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from order_system.models import OrderModel, UserModel, ProductModel
-from order_system.order_system_v5 import OrderRepository, UserRepository, ProductRepository, OrderId, Order, OrderStatus, User, Product
+from order_system.order_system_v5 import OrderRepository, UserRepository, ProductRepository, OrderId, Order, OrderStatus, User, Product, Coupon
 
 class SQLAlchemyOrderRepository(OrderRepository):
     def __init__(self, session: Session):
@@ -20,6 +20,7 @@ class SQLAlchemyOrderRepository(OrderRepository):
             order_id = OrderId(model.id),
             user_id = model.user_id,
             product_id = model.product_id, 
+            coupon = Coupon(model.coupon) if model.coupon is not None else None,
             status = status, 
             paid_amount = paid_amount
 
@@ -35,6 +36,7 @@ class SQLAlchemyOrderRepository(OrderRepository):
                 id = order.id.value,
                 user_id = order.user_id,
                 product_id = order.product_id,
+                coupon = order.coupon.value if order.coupon is not None else None,   #couponがOptionalだからNoneチェック
                 status = order.status.name,
                 paid_amount = order.paid_amount  
             )
