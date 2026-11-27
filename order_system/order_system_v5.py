@@ -139,6 +139,10 @@ class Coupon:
             raise ValueError()
         self._discount_amount = discount_amount
 
+    @property
+    def value(self):
+        return self._discount_amount
+
     def apply(self, price):
         if self._discount_amount > price:
             raise ValueError()
@@ -202,6 +206,10 @@ class Order:
     @property
     def product_id(self):
         return self._product_id
+
+    @property
+    def coupon(self):
+        return self._coupon
 
     @property
     def events(self):
