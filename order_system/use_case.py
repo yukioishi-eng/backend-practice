@@ -7,23 +7,19 @@ class PayOrderUseCase:
        self._order_repo = order_repo
        self._dispatcher = dispatcher
 
-    def execute(self, user_id: int, product_id: int, order_id: int) -> Order:
-        user = self._user_repo.get(user_id)
-        product = self._product_repo.get(product_id)
+    def execute(self, order_id: int) -> Order:
+        order = self._order_repo.get(OrderId(order_id))
+        user = self._user_repo.get(order.user_id)
+        product = self._product_repo.get(order.product_id)
 
-        user.pay(product.price)
+        price = order.calculate_price(product.price)
+
+        user.pay(price)
         product.decrease_stock()
 
         self._user_repo.save(user)
         self._product_repo.save(product)
-
-        order = Order(
-            order_id = OrderId(order_id), 
-            user_id = user.id, 
-            product_id = product.id,
-            paid_amount = product.price
-        )
-        order.mark_as_paid(product.price)
+        order.mark_as_paid(price)
 
         self._order_repo.save(order)
         self._dispatcher.dispatch(order.events)
